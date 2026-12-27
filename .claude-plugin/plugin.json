@@ -1,0 +1,7 @@
+{
+  "name": "agent-video-reader",
+  "version": "1.0.0",
+  "description": "Cross-platform multimodal video reader for Bilibili, YouTube, dual-stream university cloud classrooms, and local media with local Whisper ASR, perceptual keyframe deduplication, blackboard teacher removal, stdio MCP server, and Markdown audit.",
+  "license": "MIT",
+  "repository": "https://github.com/linxianchen/agent-video-reader"
+}

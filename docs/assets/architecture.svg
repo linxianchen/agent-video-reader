@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="430" rx="18" fill="url(#bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">agent-video-reader Architecture</text>
+  <text x="560" y="64" text-anchor="middle" font-size="13" fill="#64748b">Hear First, Verify Visually - Low-Context Multimodal Pipeline for AI Agents</text>
+
+  <!-- Column 1: Sources -->
+  <g filter="url(#shadow)">
+    <rect x="34" y="96" width="210" height="62" rx="12" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+    <text x="139" y="123" text-anchor="middle" font-size="14" font-weight="700" fill="#0c4a6e">Bilibili</text>
+    <text x="139" y="143" text-anchor="middle" font-size="11.5" fill="#475569">Direct routing, multi-part ?p=N</text>
+
+    <rect x="34" y="172" width="210" height="62" rx="12" fill="#ffffff" stroke="#f87171" stroke-width="2"/>
+    <text x="139" y="199" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">YouTube</text>
+    <text x="139" y="219" text-anchor="middle" font-size="11.5" fill="#475569">Auto proxy + Node JS runtime</text>
+
+    <rect x="34" y="248" width="210" height="62" rx="12" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+    <text x="139" y="275" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">Dual-Stream Classrooms</text>
+    <text x="139" y="295" text-anchor="middle" font-size="11.5" fill="#475569">Cam + PPT (--referer optional)</text>
+
+    <rect x="34" y="324" width="210" height="62" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="139" y="351" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Local / Generic yt-dlp</text>
+    <text x="139" y="371" text-anchor="middle" font-size="11.5" fill="#475569">MP4 / MKV / MOV / M4A / M3U8</text>
+  </g>
+
+  <!-- Arrows Col1 -> Col2 -->
+  <path d="M 244 127 C 276 127, 272 195, 300 195" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M 244 203 L 300 218" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M 244 279 L 300 264" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M 244 355 C 276 355, 272 288, 300 288" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Column 2: Core Engine -->
+  <g filter="url(#shadow)">
+    <rect x="304" y="106" width="252" height="270" rx="16" fill="url(#core)"/>
+    <text x="430" y="138" text-anchor="middle" font-size="15.5" font-weight="700" fill="#38bdf8">video-reader CLI</text>
+    <text x="430" y="157" text-anchor="middle" font-size="11.5" fill="#94a3b8">probe  /  ingest  /  grab  /  audit</text>
+
+    <rect x="324" y="176" width="212" height="44" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="430" y="196" text-anchor="middle" font-size="12.5" font-weight="600" fill="#f1f5f9">Local Whisper ASR</text>
+    <text x="430" y="212" text-anchor="middle" font-size="10.5" fill="#94a3b8">mlx-whisper / faster-whisper</text>
+
+    <rect x="324" y="230" width="212" height="44" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="430" y="250" text-anchor="middle" font-size="12.5" font-weight="600" fill="#f1f5f9">MAD Keyframe Dedup</text>
+    <text x="430" y="266" text-anchor="middle" font-size="10.5" fill="#94a3b8">Global + 6x4 tile diff -&gt; 3x3 grid</text>
+
+    <rect x="324" y="284" width="212" height="44" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="430" y="304" text-anchor="middle" font-size="12.5" font-weight="600" fill="#f1f5f9">80th-Pct Board Composite</text>
+    <text x="430" y="320" text-anchor="middle" font-size="10.5" fill="#94a3b8">Erases moving speaker cleanly</text>
+
+    <text x="430" y="356" text-anchor="middle" font-size="11" fill="#34d399">Auto URL secret redaction + audit</text>
+  </g>
+
+  <!-- Arrow Col2 -> Col3 -->
+  <path d="M 556 241 L 606 241" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Column 3: Bundle -->
+  <g filter="url(#shadow)">
+    <rect x="610" y="122" width="198" height="238" rx="14" fill="#ffffff" stroke="#6366f1" stroke-width="2"/>
+    <text x="709" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#312e81">Lightweight Bundle</text>
+    <rect x="628" y="168" width="162" height="32" rx="7" fill="#eef2ff"/>
+    <text x="709" y="189" text-anchor="middle" font-size="12" fill="#3730a3">timeline.md</text>
+    <rect x="628" y="208" width="162" height="32" rx="7" fill="#eef2ff"/>
+    <text x="709" y="229" text-anchor="middle" font-size="12" fill="#3730a3">contact_sheet_01.jpg</text>
+    <rect x="628" y="248" width="162" height="32" rx="7" fill="#eef2ff"/>
+    <text x="709" y="269" text-anchor="middle" font-size="12" fill="#3730a3">frames/k01.jpg ...</text>
+    <rect x="628" y="288" width="162" height="32" rx="7" fill="#eef2ff"/>
+    <text x="709" y="309" text-anchor="middle" font-size="12" fill="#3730a3">boards/bb_01.jpg ...</text>
+    <text x="709" y="344" text-anchor="middle" font-size="10.5" fill="#64748b">JSON paths only (no base64)</text>
+  </g>
+
+  <!-- Arrows Col3 -> Col4 -->
+  <path d="M 808 241 L 856 241" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Column 4: MCP + Skill + 4 Hosts -->
+  <g filter="url(#shadow)">
+    <rect x="860" y="96" width="226" height="62" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <text x="973" y="123" text-anchor="middle" font-size="13.5" font-weight="700" fill="#f8fafc">Stdio MCP + SKILL.md</text>
+    <text x="973" y="143" text-anchor="middle" font-size="11" fill="#7dd3fc">video-reader-mcp / plugin manifests</text>
+
+    <rect x="860" y="176" width="226" height="44" rx="10" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.8"/>
+    <text x="973" y="203" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a">DeepSeek Harness (DSH)</text>
+
+    <rect x="860" y="230" width="226" height="44" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
+    <text x="973" y="257" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a">Antigravity</text>
+
+    <rect x="860" y="284" width="226" height="44" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+    <text x="973" y="311" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a">Codex</text>
+
+    <rect x="860" y="338" width="226" height="44" rx="10" fill="#ffffff" stroke="#f97316" stroke-width="1.8"/>
+    <text x="973" y="365" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a">Claude Code</text>
+  </g>
+</svg>

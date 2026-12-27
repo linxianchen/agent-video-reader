@@ -1,0 +1,11 @@
+{
+  "name": "agent-video-reader",
+  "displayName": "Agent Video Reader",
+  "version": "1.0.0",
+  "description": "Cross-platform multimodal video reader for Bilibili, YouTube, dual-stream cloud classrooms, and local media with local Whisper ASR, keyframe deduplication, blackboard teacher removal, MCP server, and Markdown audit.",
+  "suggestedPrompts": [
+    "Summarize this Bilibili video and cross-check any slides, formulas, or code on screen",
+    "Analyze this YouTube tech talk with timestamps and verified visual notes",
+    "Turn this dual-stream lecture recording into a faithful Markdown study note"
+  ]
+}

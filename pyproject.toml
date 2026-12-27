@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-video-reader"
+version = "1.0.0"
+description = "Cross-platform multimodal video reader (Bilibili, YouTube, dual-stream cloud classrooms, local media) with Whisper ASR, deduplicated keyframes, blackboard teacher removal, MCP server, and universal AI agent skills."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "linxianchen" },
+]
+keywords = [
+  "mcp",
+  "mcp-server",
+  "agent-skills",
+  "video-reader",
+  "bilibili",
+  "youtube",
+  "lecture-notes",
+  "whisper",
+  "mlx-whisper",
+  "faster-whisper",
+  "yt-dlp",
+  "multimodal",
+  "claude-code",
+  "codex",
+  "antigravity",
+  "deepseek-harness",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "imageio-ffmpeg>=0.5",
+  "numpy>=1.24",
+  "opencv-python-headless>=4.8",
+  "pillow>=10.0",
+  "yt-dlp>=2024.10",
+  "yt-dlp-ejs>=0.1",
+]
+
+[project.optional-dependencies]
+mlx = [
+  "mlx-whisper>=0.4",
+]
+faster-whisper = [
+  "faster-whisper>=1.0",
+]
+mcp = [
+  "mcp>=1.2,<2",
+]
+dev = [
+  "pytest>=8.0",
+]
+all = [
+  "mcp>=1.2,<2",
+  "pytest>=8.0",
+]
+
+[project.scripts]
+video-reader = "agent_video_reader.cli:main"
+video-reader-mcp = "agent_video_reader.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/linxianchen/agent-video-reader"
+Repository = "https://github.com/linxianchen/agent-video-reader"
+Issues = "https://github.com/linxianchen/agent-video-reader/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,mcp]"
+
+      - name: Syntax check
+        run: |
+          python -m py_compile src/agent_video_reader/cli.py src/agent_video_reader/mcp_server.py
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Verify CLI help
+        run: video-reader --help
+
+      - name: Secret leak check
+        run: |
+          if grep -rnI -E "auth_key=[A-Za-z0-9._-]{12,}|SESSDATA=[A-Za-z0-9%._-]{12,}|bili_jct=[A-Za-z0-9%._-]{12,}|gh[op]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}" src skills README.md README.zh-CN.md plugin.json .claude-plugin; then
+            echo "Potential secret detected!"
+            exit 1
+          fi

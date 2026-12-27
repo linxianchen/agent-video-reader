@@ -1,0 +1,15 @@
+{
+  "name": "agent-video-reader-marketplace",
+  "owner": {
+    "name": "linxianchen"
+  },
+  "plugins": [
+    {
+      "name": "agent-video-reader",
+      "description": "Cross-platform multimodal video reader (Bilibili, YouTube, dual-stream classrooms, local media) with Whisper ASR, MCP server, and Markdown audit.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "utility"
+    }
+  ]
+}
