@@ -105,10 +105,49 @@ def find_node_bin() -> str | None:
         "/opt/homebrew/bin/node",
         "/usr/local/bin/node",
     ]
+    if sys.platform == "win32":
+        for env_key in ("ProgramFiles", "ProgramFiles(x86)"):
+            base = os.environ.get(env_key, "")
+            if base:
+                candidates.append(str(Path(base) / "nodejs" / "node.exe"))
     for c in candidates:
-        if c and os.path.isfile(c) and os.access(c, os.X_OK):
+        if c and os.path.isfile(c) and (sys.platform == "win32" or os.access(c, os.X_OK)):
             return c
     return None
+
+
+def detect_windows_system_proxy() -> str:
+    """Read Windows user HTTP/HTTPS proxy settings via winreg."""
+    if sys.platform != "win32":
+        return ""
+    try:
+        import winreg
+
+        with winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion\Internet Settings",
+        ) as key:
+            enabled, _ = winreg.QueryValueEx(key, "ProxyEnable")
+            if not enabled:
+                return ""
+            server, _ = winreg.QueryValueEx(key, "ProxyServer")
+    except Exception:
+        return ""
+    raw = str(server or "").strip()
+    if not raw:
+        return ""
+    if "=" in raw:
+        mapping: dict[str, str] = {}
+        for part in raw.split(";"):
+            if "=" in part:
+                k, v = part.split("=", 1)
+                mapping[k.strip().lower()] = v.strip()
+        raw = mapping.get("https") or mapping.get("http") or ""
+    if not raw:
+        return ""
+    if not raw.startswith(("http://", "https://", "socks")):
+        raw = f"http://{raw}"
+    return raw
 
 
 def detect_macos_system_proxy() -> str:
@@ -138,7 +177,7 @@ def detect_macos_system_proxy() -> str:
 
 def detect_local_proxy() -> str:
     """Detect local HTTP/HTTPS proxy via OS settings, env vars, or common ports."""
-    sys_proxy = detect_macos_system_proxy()
+    sys_proxy = detect_macos_system_proxy() or detect_windows_system_proxy()
     if sys_proxy:
         return sys_proxy
     for env_key in ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy"):
@@ -1147,7 +1186,7 @@ def audit_markdown(
         for p in sorted(adir.iterdir()):
             if p.is_file() and p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".gif"):
                 if p.resolve() not in referenced_paths:
-                    orphan_images.append(str(p.relative_to(base_dir)))
+                    orphan_images.append(p.relative_to(base_dir).as_posix())
     if orphan_images:
         issues.append(f"Orphan unreferenced images ({len(orphan_images)}): {orphan_images[:10]}")
 
@@ -1682,6 +1721,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
     parser = build_parser()
     args = parser.parse_args()
     return args.func(args)

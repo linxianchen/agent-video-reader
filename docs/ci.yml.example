@@ -7,9 +7,10 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.10", "3.12"]
 
     steps:
@@ -36,6 +37,7 @@ jobs:
         run: video-reader --help
 
       - name: Secret leak check
+        shell: bash
         run: |
           if grep -rnI -E "auth_key=[A-Za-z0-9._-]{12,}|SESSDATA=[A-Za-z0-9%._-]{12,}|bili_jct=[A-Za-z0-9%._-]{12,}|gh[op]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}" src skills README.md README.zh-CN.md plugin.json .claude-plugin; then
             echo "Potential secret detected!"

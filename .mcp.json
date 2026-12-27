@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "video-reader": {
+      "type": "stdio",
+      "command": "video-reader-mcp",
+      "args": []
+    }
+  }
+}

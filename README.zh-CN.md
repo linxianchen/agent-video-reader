@@ -75,21 +75,32 @@
 
 ## 快速安装
 
+要求 Python `>=3.10`（macOS 系统自带 `python3` 常见为 3.9，推荐直接用 `uv`，会自动拉取 Python 3.12）。
+
 ```bash
 git clone https://github.com/linxianchen/agent-video-reader.git
 cd agent-video-reader
 
-# Apple Silicon macOS（自动安装 mlx-whisper、stdio MCP 并建立四端 Skill 软链接）
+# macOS / Linux（Apple Silicon 自动装 mlx-whisper，其余环境装 faster-whisper，并挂四端 Skill）
 bash install.sh --install-cli --mcp
 
-# Linux / Windows / Intel Mac（使用 faster-whisper）
-pip install -e ".[faster-whisper,mcp]"
-bash install.sh
+# Windows PowerShell（使用目录联接 Junction，无需管理员权限或开发者模式）
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -InstallCli -Mcp
 ```
 
-若只需针对部分客户端挂载 Skill，可指定 `--hosts dsh,antigravity,codex,claude,agents`，也支持 `--dry-run` 与 `--uninstall`。
+手动安装（需确保当前 Python `>=3.10`）：
+
+```bash
+pip install -e ".[faster-whisper,mcp]"
+```
+
+> **首次转写模型下载提示**：全新环境不带 `-m` 首次运行本地 ASR 时，会自动从 HuggingFace 下载约 1.6 GB 的 `whisper-large-v3-turbo`。国内网络下载慢时建议加 `--hf-endpoint https://hf-mirror.com`（或提前设置环境变量 `HF_ENDPOINT`），也可用 `-m` 换更小模型，或加 `--transcript-mode auto` 优先直取平台字幕。
+
+若只需针对部分客户端挂载 Skill，Bash 版支持 `--hosts dsh,antigravity,codex,claude,agents`、`--dry-run` 与 `--uninstall`；PowerShell 版对应 `-Hosts`、`-DryRun` 与 `-Uninstall`。
 
 ### Claude Code 插件市场安装
+
+仓库已同时提供 `.claude-plugin/` 与根目录 `.mcp.json`，安装插件后会同时注册 Skill 与 `video-reader` MCP（请确保 `video-reader-mcp` 已在 `PATH` 中）：
 
 ```text
 /plugin marketplace add linxianchen/agent-video-reader

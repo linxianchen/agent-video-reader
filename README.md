@@ -76,7 +76,7 @@ For dual-stream classroom recordings, stacking 5 frames across a short window an
 ## Installation
 
 ### Prerequisites
-- Python `>=3.10`
+- Python `>=3.10` (macOS system `python3` is often 3.9; prefer `uv`, which auto-provisions Python 3.12)
 - Node.js (recommended for YouTube `yt-dlp` JS signature extraction)
 - `ffmpeg` is bundled automatically via `imageio-ffmpeg`
 
@@ -86,15 +86,25 @@ For dual-stream classroom recordings, stacking 5 frames across a short window an
 git clone https://github.com/linxianchen/agent-video-reader.git
 cd agent-video-reader
 
-# Apple Silicon macOS (mlx-whisper + stdio MCP server + all 4 host skill links)
+# macOS / Linux (auto-selects mlx-whisper on Apple Silicon, faster-whisper elsewhere)
 bash install.sh --install-cli --mcp
 
-# Linux / Windows / Intel Mac (faster-whisper + stdio MCP server)
-pip install -e ".[faster-whisper,mcp]"
-bash install.sh
+# Windows PowerShell (uses directory junctions, no admin privileges required)
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -InstallCli -Mcp
 ```
 
+Manual Python install (requires Python `>=3.10`):
+
+```bash
+# Linux / Windows / Intel Mac (faster-whisper + stdio MCP server)
+pip install -e ".[faster-whisper,mcp]"
+```
+
+> **First-run model download:** On the first local ASR run without `-m`, Whisper downloads roughly 1.6 GB (`whisper-large-v3-turbo`) from HuggingFace. Pass `--hf-endpoint https://hf-mirror.com` (or export `HF_ENDPOINT`) if HuggingFace is slow in your region, pass `-m` to pick a smaller model, or pass `--transcript-mode auto` to reuse creator subtitles when available.
+
 ### Option 2: Claude Code Plugin Marketplace
+
+The repository includes `.claude-plugin/` and root `.mcp.json`, so installing the plugin registers both the skill and the `video-reader` MCP server automatically (ensure `video-reader-mcp` is on your `PATH`):
 
 ```text
 /plugin marketplace add linxianchen/agent-video-reader
